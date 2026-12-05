@@ -1,0 +1,8 @@
+ok   equal                        max |TOPSIS diff| 4.83e-7   max |sum diff| 4.29e-7
+ok   career-heavy (owner-like)    max |TOPSIS diff| 4.68e-7   max |sum diff| 1.11e-16
+ok   cash-heavy                   max |TOPSIS diff| 4.50e-7   max |sum diff| 1.11e-16
+uniform            P(first) worst |z| = 1.77 (invoice: JS 16.6% vs Python 17.3%)
+uniform            P(top3 ) worst |z| = 1.40 (audit: JS 37.6% vs Python 36.9%)
+near career-heavy  P(first) worst |z| = 0.58 (feed: JS 0.0% vs Python 0.0%)
+near career-heavy  P(top3 ) worst |z| = 1.99 (feed: JS 0.3% vs Python 0.4%)
+46/46 checks passed

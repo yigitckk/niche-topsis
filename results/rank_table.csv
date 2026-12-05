@@ -1,0 +1,13 @@
+profile,career-heavy (owner-like),career-heavy (owner-like),career-heavy (owner-like),career-heavy (owner-like),cash-heavy,cash-heavy,cash-heavy,cash-heavy,equal,equal,equal,equal
+method,PROMETHEE II,TOPSIS,VIKOR (v=0.5),Weighted sum,PROMETHEE II,TOPSIS,VIKOR (v=0.5),Weighted sum,PROMETHEE II,TOPSIS,VIKOR (v=0.5),Weighted sum
+alternative,,,,,,,,,,,,
+sign3d,8.0,9.0,9.0,9.0,7.0,7.0,7.0,7.0,8.0,9.0,8.0,8.0
+etsyimg,10.0,10.0,10.0,10.0,10.0,9.0,9.0,9.0,10.0,10.0,10.0,10.0
+drawx,1.0,2.0,1.0,1.0,1.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0
+invoice,4.0,4.0,4.0,4.0,2.0,1.0,2.0,2.0,2.0,2.0,3.0,2.0
+quote,2.0,1.0,2.0,2.0,5.0,6.0,5.0,5.0,3.0,3.0,2.0,3.0
+audit,3.0,3.0,3.0,3.0,9.0,10.0,10.0,10.0,4.0,4.0,4.0,4.0
+evals,5.0,5.0,5.0,5.0,6.0,5.0,6.0,6.0,5.0,5.0,5.0,5.0
+agency,7.0,7.0,7.0,7.0,3.0,4.0,4.0,4.0,7.0,7.0,7.0,7.0
+smb,9.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,9.0,8.0,9.0,9.0
+feed,6.0,6.0,6.0,6.0,4.0,3.0,3.0,3.0,6.0,6.0,6.0,6.0

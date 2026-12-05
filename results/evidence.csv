@@ -1,0 +1,85 @@
+alternative,criterion,score,source,reason
+sign3d,speed,4,P,"portfolio ready (5 sign projects); Upwork 1-4 wk, Fiverr 2-6 wk"
+sign3d,margin,2,P/H02,own menu $45/$120/$280; Fiverr floor $15-40; Blender work is manual hours
+sign3d,evidence,3,H02/P,"12 market price points (median ~$195/sheet) but 17 own cold emails, no paid reply logged"
+sign3d,compet,4,H02,Fiverr gigs from $15-100; marketplace sign design $20-150
+sign3d,fit,5,P,"5 sign projects on site, Blender rig, DXF pipeline"
+sign3d,career,1,N,touches none of the applied-AI / OR role requirements in N section 2
+sign3d,learning,1,N,closes 0 of gaps G1-G6
+etsyimg,speed,4,P,13-image product gallery ready; same Upwork/Fiverr channels
+etsyimg,margin,2,P/T,own menu $60/$150/$300; T section 0: listing labour collapsed ($75 for 500 products)
+etsyimg,evidence,2,T,no paid listing found for image sets; bulk listing work on T's killed list
+etsyimg,compet,4,T,Etsy SEO catalogues $15/$35/$65 (T killed list)
+etsyimg,fit,4,P,existing listing gallery + render pipeline
+etsyimg,career,1,N,not on the applied-AI / OR path
+etsyimg,learning,1,N,closes 0 of gaps G1-G6
+drawx,speed,4,T,T #1 H=4; first dollar 1-3 weeks
+drawx,margin,4,T,"T #1 M=4; pilot $150 → setup $600-1,800 → $1.5-4/drawing"
+drawx,evidence,4,T,"T #1 K=4; ongoing 30 h/wk listing, client spent $37K, 83 hires"
+drawx,compet,2,T,"T #1: one direct competitor catalogue ($100/$300/$600), 'rakip var ama tek tük'"
+drawx,fit,5,T,T #1 V=5; drawing reading + DXF/PDF pipeline exists
+drawx,career,4,T,T #1 B=4
+drawx,learning,3,N,G2 accuracy eval + G3 ERP import format
+invoice,speed,4,T,T #2 H=4; first dollar 1-3 weeks
+invoice,margin,4,T,"T #2 M=4; $450 / $1,200 / $2,800 + $150-400/mo"
+invoice,evidence,5,T,"T #2 K=5; highest listing volume, NetSuite distributor, $1,000 and $500 fixed jobs"
+invoice,compet,3,T,"header-only is commodity (Docparser $39-159/mo, Fiverr $35-90); line-item + PO match less so"
+invoice,fit,3,T,T #2 V=3
+invoice,career,4,T,T #2 B=4
+invoice,learning,3,N,G2 accuracy eval + G3 ERP push
+quote,speed,3,T,"T #3 H=3; first dollar 3-6 weeks, first delivery 15-40 h"
+quote,margin,3,N,T #3 gave M=5; N section 3: the exact target buyer pays $250 fixed [55]; tools $20-425/mo
+quote,evidence,4,T/N,T #3 K=4; laser-shop listing + r/Machinists threads; N confirms buyers exist
+quote,compet,5,N,>=8 tools at $19-425/mo + free Deepnest/Nestbolt; the $250 listing drew 50+ proposals
+quote,fit,5,T,"T #3 V=5; DXF pipeline, nesting, sign-shop knowledge"
+quote,career,5,T,T #3 B=5
+quote,learning,4,N,G4 cost-model calibration + G5 web app + G6 deviation vs 10 past quotes
+audit,speed,1,N,N section 7: first 5 shops free; first paid offer planned for week 8 (late Jan)
+audit,margin,3,N,price deliberately not set ('no invented number'); scored at scale midpoint
+audit,evidence,2,N,one expert-tier listing with 'beat real production' test [56] + forum pains; no buyer has paid; nesting pain partly falsified
+audit,compet,2,N,"expert tier is sparse; tools sell software, not measured audits"
+audit,fit,5,N,"own nesting study [103]: 109 real faces, 4 sheets → 2"
+audit,career,5,N,N section 0/7: FDE/OR evidence file + FCT NOVA research data
+audit,learning,4,N,G1 discovery interviews + G4 OR on shop cost function + G6 before/after case
+evals,speed,3,T,T #6 H=3
+evals,margin,4,T,"T #6 M=4; $450 / $1,100 / $2,500"
+evals,evidence,3,T,"T #6 K=3; $450 eval-set listing, Reddit 'vibe check' threads; some US-only"
+evals,compet,3,T,Fiverr from €28.68 / $263.75; free tiers of Langfuse/Braintrust
+evals,fit,3,T,T #6 V=3
+evals,career,5,T,"T #6 B=5, 'strongest career compounding'"
+evals,learning,2,N,G2 LLM evaluation
+agency,speed,5,T,"T #7 H=5; no selling, 1-3 weeks"
+agency,margin,2,T,T #7 M=2; $15-45/h
+agency,evidence,5,T,"T #7 K=5; four live agency listings (FR, AU, UK, US)"
+agency,compet,4,T,"T #7: 50+ proposals, fast replies expected"
+agency,fit,3,T,T #7 V=3
+agency,career,2,T,"T #7 B=2, 'no brand accumulates'"
+agency,learning,1,N,closes 0 of gaps G1-G6
+smb,speed,4,T,T section 0: many fixed-price jobs posted weekly
+smb,margin,1,T,T section 0: $100 fixed for 150-200 invoices/month; Fiverr from $35
+smb,evidence,5,T,"T section 0: ai-automation ~2,096 open jobs, n8n ~408"
+smb,compet,5,T,T section 0: 598 Fiverr services from $35; killed in T section 2
+smb,fit,3,T,same n8n build skills as T #7 (V=3)
+smb,career,2,T,same work as T #7 (B=2)
+smb,learning,1,N,closes 0 of gaps G1-G6
+feed,speed,4,T,T #5 H=4
+feed,margin,5,T,"T #5 M=5; $250 audit / $900 / $2,400, ~90% agent work"
+feed,evidence,3,T,"T #5 K=3; $1,300 and $4,000 listings, but 'GEO' payoff unproven (weak signal)"
+feed,compet,3,T,"feed tools $64-239/mo, AI description apps $15-19/mo; $4,000 job drew 50+ proposals"
+feed,fit,3,T,T #5 V=3
+feed,career,3,T,T #5 B=3
+feed,learning,1,N,closes 0 of gaps G1-G6
+param,speed,2,T,"T #4 H=2; 4-8 weeks, realistic from January"
+param,margin,5,T,"T #4 M=5; $1,500 / $3,500 / $7,000"
+param,evidence,3,T,T #4 K=3
+param,compet,3,T,"CAD + Python intersection sparse, but the vanity listing drew 50+ proposals"
+param,fit,5,T,T #4 V=5
+param,career,4,T,T #4 B=4
+param,learning,2,N,G5 web form tier
+reorder,speed,3,T,T #8 H=3
+reorder,margin,2,T,T #8 M=2; catalogue floor $50-450
+reorder,evidence,3,T,T #8 K=3
+reorder,compet,4,T,catalogues $50/$150/$350 and 50+ proposals
+reorder,fit,4,T,T #8 V=4
+reorder,career,3,T,T #8 B=3
+reorder,learning,1,N,"'simple, no AI model'; closes 0 gaps"

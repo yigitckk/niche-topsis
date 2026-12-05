@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a freelance niche with TOPSIS: move the weights</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --acc:#0b72d9; --acc2:#c7d7ea; --warn:#d97706; --bad:#dc2626; --ok:#059669; --panel:#f8fafc; }
+  :root.dark { --bg:#12151c; --fg:#e5e7eb; --muted:#9ca3af; --line:#2a2f3a; --acc:#38bdf8; --acc2:#284459; --warn:#f59e0b; --bad:#f87171; --ok:#34d399; --panel:#171b24; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  h1 { font-size:15px; margin:0 0 8px; }
+  h2 { font-size:12px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px 18px; }
+  label { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); }
+  label b { color:var(--fg); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:6px; }
+  input[type=range] { width:100%; accent-color:var(--acc); margin:2px 0 0; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:13px; }
+  th, td { padding:3px 6px; border-bottom:1px solid var(--line); text-align:right; }
+  th { font-size:11.5px; color:var(--muted); font-weight:600; }
+  td.l, th.l { text-align:left; }
+  .bar { display:inline-block; height:9px; background:var(--acc); border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .verdict { margin-top:8px; font-size:13.5px; }
+  .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .flag { color:var(--warn); font-size:11.5px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .seg button { font:inherit; font-size:12.5px; padding:3px 12px; border:0; border-right:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; }
+  .seg button:last-child { border-right:0; }
+  .seg button.on { background:var(--acc); color:#fff; }
+  :root.dark .seg button.on { color:#0b1020; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); }
+  svg text { fill:var(--muted); font-size:11px; }
+  svg text.n { fill:var(--fg); }
+  .mx td { text-align:center; padding:3px 2px; cursor:help; }
+  .mx td.l { text-align:left; cursor:default; }
+  .mx th { text-align:center; font-weight:500; font-size:10.5px; line-height:1.15; vertical-align:bottom; }
+  .scroll { overflow-x:auto; }
+  #rank { min-width:520px; } .mx { min-width:600px; } #acc { min-width:520px; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<h1>Choosing a freelance niche with TOPSIS: move the weights, watch the ranking</h1>
+
+<div class="panel">
+  <div class="row"><span>Start from</span>
+    <div class="seg" id="presets"><button data-p="equal">Equal</button><button data-p="career-heavy (owner-like)" class="on">Career-heavy</button><button data-p="cash-heavy">Cash-heavy</button></div>
+  </div>
+  <h2>Criterion weights (normalised to 100%)</h2>
+  <div class="grid" id="sliders"></div>
+</div>
+
+<div class="panel">
+  <h2>Ranking at these weights</h2>
+  <div class="scroll"><table id="rank"></table></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="note">TOPSIS closeness C: distance to the worst corner ÷ (distance to best + distance to worst), vector-normalised scores. "Sum" = rank by plain weighted sum of the same 1–5 scores. Flags: a score of 1 on a benefit criterion or 5 on competition, which the rubric would treat as a veto and both methods average away.</div>
+</div>
+
+<div class="panel">
+  <h2>Rank acceptability: how sure is #1?</h2>
+  <div class="row">
+    <div class="seg" id="mode"><button data-m="near" class="on">Weights near mine</button><button data-m="any">Any weights</button></div>
+    <label style="gap:6px;align-items:center"><input type="checkbox" id="noise"> scores ±1 too</label>
+  </div>
+  <div class="scroll"><svg id="acc" viewBox="0 0 640 300" width="100%" role="img" aria-label="Share of weight samples in which each niche ranks first and in the top three"></svg></div>
+  <div class="note" id="accinfo"></div>
+</div>
+
+<div class="panel">
+  <h2>The decision matrix (hover a score for its source)</h2>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+  <div class="note">Scores 1–5 read off dated research notes (T = cash-offer scan 2026-12-04, N = niche falsification 2026-12-05, P = service menu 2026-12-03, H02 = sign-pricing lab report). Competition is a cost criterion: 5 = crowded. Nothing here is a new measurement.</div>
+</div>
+
+<script>
+const DATA = __DATA__;
+// ===ENGINE-START=== (also executed by validate.mjs in the Python reference repo)
+function topsis(X, w, kinds) {
+  const n = X.length, m = w.length, norm = new Array(m).fill(0);
+  for (let j = 0; j < m; j++) { let s = 0; for (let i = 0; i < n; i++) s += X[i][j] * X[i][j]; norm[j] = Math.sqrt(s); }
+  const V = X.map(r => r.map((x, j) => x / norm[j] * w[j]));
+  const best = [], worst = [];
+  for (let j = 0; j < m; j++) {
+    let hi = -Infinity, lo = Infinity;
+    for (let i = 0; i < n; i++) { hi = Math.max(hi, V[i][j]); lo = Math.min(lo, V[i][j]); }
+    best.push(kinds[j] > 0 ? hi : lo); worst.push(kinds[j] > 0 ? lo : hi);
+  }
+  return V.map(r => {
+    let dp = 0, dm = 0;
+    for (let j = 0; j < m; j++) { dp += (r[j] - best[j]) ** 2; dm += (r[j] - worst[j]) ** 2; }
+    dp = Math.sqrt(dp); dm = Math.sqrt(dm);
+    return dm / (dp + dm);
+  });
+}
+function wsm(X, w, kinds) {
+  return X.map(r => r.reduce((s, x, j) => s + w[j] * (kinds[j] > 0 ? (x - 1) / 4 : 1 - (x - 1) / 4), 0));
+}
+function ranksOf(score) { // 1 = best, ties by order of appearance
+  const idx = score.map((_, i) => i).sort((a, b) => (score[b] - score[a]) || (a - b));
+  const r = new Array(score.length); idx.forEach((i, k) => { r[i] = k + 1; }); return r;
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randn(rng) { let u = 0; while (u === 0) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); }
+function gamma(rng, a) { // Marsaglia & Tsang
+  if (a < 1) { let u = 0; while (u === 0) u = rng(); return gamma(rng, a + 1) * Math.pow(u, 1 / a); }
+  const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) { let x, v; do { x = randn(rng); v = 1 + c * x; } while (v <= 0);
+    v = v * v * v; const u = rng();
+    if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; }
+}
+function dirichlet(rng, alpha) { const g = alpha.map(a => gamma(rng, a)); const s = g.reduce((p, q) => p + q, 0); return g.map(x => x / s); }
+// alpha: Dirichlet parameters; noiseP: probability each score moves -1 (and +1), clipped to 1..5
+function acceptability(X, kinds, alpha, samples, seed, noiseP) {
+  const rng = mulberry32(seed), n = X.length, first = new Array(n).fill(0), top3 = new Array(n).fill(0);
+  for (let s = 0; s < samples; s++) {
+    const w = dirichlet(rng, alpha);
+    let Xs = X;
+    if (noiseP > 0) Xs = X.map(r => r.map(x => { const u = rng(); return Math.min(5, Math.max(1, x + (u < noiseP ? -1 : u > 1 - noiseP ? 1 : 0))); }));
+    const r = ranksOf(topsis(Xs, w, kinds));
+    for (let i = 0; i < n; i++) { if (r[i] === 1) first[i]++; if (r[i] <= 3) top3[i]++; }
+  }
+  return { first: first.map(x => x / samples), top3: top3.map(x => x / samples) };
+}
+// ===ENGINE-END===
+
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const th = qs.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (th === 'dark') document.documentElement.classList.add('dark');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; return e; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  const C = DATA.criteria, A = DATA.alternatives;
+  const X = A.map(a => a.scores), kinds = C.map(c => c.kind === 'benefit' ? 1 : -1);
+  const CONC = DATA.reference_acceptability_owner.concentration;
+  let mode = 'near', raw = DATA.profiles['career-heavy (owner-like)'].map(x => x * 100);
+
+  // sliders
+  $('sliders').innerHTML = C.map((c, j) => `<div><label>${esc(c.label)}${c.kind === 'cost' ? ' (cost)' : ''} <b id="wv${j}"></b></label><input id="w${j}" type="range" min="0" max="50" step="1"></div>`).join('');
+  const setSliders = () => C.forEach((_, j) => { $('w' + j).value = Math.round(raw[j]); });
+  setSliders();
+  C.forEach((_, j) => $('w' + j).addEventListener('input', () => { raw[j] = +$('w' + j).value; document.querySelectorAll('#presets button').forEach(b => b.classList.remove('on')); update(); }));
+  document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#presets button').forEach(x => x.classList.toggle('on', x === b));
+    raw = DATA.profiles[b.dataset.p].map(x => x * 100); setSliders(); update();
+  }));
+  document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); mode = b.dataset.m; scheduleAcc();
+  }));
+  $('noise').addEventListener('change', scheduleAcc);
+
+  const weights = () => { const s = raw.reduce((p, q) => p + q, 0); return s > 0 ? raw.map(x => x / s) : raw.map(() => 1 / raw.length); };
+  const flags = i => C.filter((c, j) => (kinds[j] > 0 && X[i][j] <= 1) || (kinds[j] < 0 && X[i][j] >= 5)).map(c => c.key === 'compet' ? 'crowded' : c.label.split(' ')[0].toLowerCase() + '=1');
+
+  function update() {
+    const w = weights();
+    C.forEach((_, j) => { $('wv' + j).textContent = Math.round(w[j] * 100) + '%'; });
+    const cl = topsis(X, w, kinds), rT = ranksOf(cl), rS = ranksOf(wsm(X, w, kinds));
+    const order = cl.map((_, i) => i).sort((a, b) => rT[a] - rT[b]);
+    let h = '<tr><th class="l">#</th><th class="l">Niche</th><th class="l">TOPSIS C</th><th>Sum rank</th><th class="l">Flags</th></tr>';
+    for (const i of order) {
+      const d = rS[i] - rT[i];
+      const sr = d === 0 ? `${rS[i]}` : `<span class="${d < 0 ? 'up' : 'down'}">${rS[i]}</span>`;
+      h += `<tr><td class="l">${rT[i]}</td><td class="l">${esc(A[i].short)}</td><td class="l"><span class="bar" style="width:${Math.round(cl[i] * 120)}px"></span>${cl[i].toFixed(3)}</td><td>${sr}</td><td class="l flag">${flags(i).join(', ')}</td></tr>`;
+    }
+    $('rank').innerHTML = h;
+    const a1 = order[0], a2 = order[1], s1 = rS.indexOf(1);
+    const gap = cl[a1] - cl[a2];
+    $('verdict').innerHTML = `TOPSIS #1: <b>${esc(A[a1].short)}</b>, ahead of ${esc(A[a2].short)} by <b>${gap.toFixed(3)}</b> in closeness` +
+      (s1 === a1 ? '. The weighted sum agrees.' : `. The weighted sum picks <b>${esc(A[s1].short)}</b> instead.`);
+    scheduleAcc();
+  }
+
+  let timer = null;
+  function scheduleAcc() { clearTimeout(timer); timer = setTimeout(drawAcc, 120); }
+  function drawAcc() {
+    const w = weights(), noise = $('noise').checked, S = noise ? 1500 : 4000;
+    const alpha = mode === 'any' ? w.map(() => 1) : w.map(x => Math.max(CONC * x, 0.05));
+    const res = acceptability(X, kinds, alpha, S, 12345, noise ? 0.25 : 0);
+    const order = A.map((_, i) => i).sort((a, b) => (res.top3[b] - res.top3[a]) || (res.first[b] - res.first[a]));
+    const svg = $('acc'); svg.innerHTML = '';
+    const L = 170, R = 600, rowH = 27, top = 12;
+    svg.setAttribute('viewBox', `0 0 640 ${top + rowH * A.length + 26}`);
+    for (let p = 0; p <= 100; p += 25) {
+      const x = L + (R - L) * p / 100;
+      svg.appendChild(el('line', { x1: x, x2: x, y1: top - 4, y2: top + rowH * A.length, stroke: css('--line') }));
+      svg.appendChild(el('text', { x, y: top + rowH * A.length + 14, 'text-anchor': 'middle' }, p + '%'));
+    }
+    order.forEach((i, k) => {
+      const y = top + k * rowH;
+      svg.appendChild(el('text', { x: L - 8, y: y + 15, 'text-anchor': 'end', class: 'n' }, A[i].short));
+      svg.appendChild(el('rect', { x: L, y: y + 4, width: (R - L) * res.top3[i], height: 15, fill: css('--acc2'), rx: 2 }));
+      svg.appendChild(el('rect', { x: L, y: y + 4, width: (R - L) * res.first[i], height: 15, fill: css('--acc'), rx: 2 }));
+      svg.appendChild(el('text', { x: L + (R - L) * res.top3[i] + 5, y: y + 16 }, `${Math.round(res.first[i] * 100)}% / ${Math.round(res.top3[i] * 100)}%`));
+    });
+    $('accinfo').innerHTML = `Dark bar: share of ${S.toLocaleString('en-US')} random weight vectors in which the niche ranks #1; light bar: top 3. ` +
+      (mode === 'any' ? 'Weights drawn uniformly over all possible weightings (Dirichlet α = 1).' : `Weights drawn near the sliders (Dirichlet α = ${CONC} × weight), so each weight typically wanders ±4–8 points.`) +
+      (noise ? ' Each score also moves −1 or +1 with probability 25% each.' : '') + ' Seeded, so the same settings give the same bars.';
+  }
+
+  // decision matrix with sources
+  let mh = '<tr><th></th>' + C.map(c => `<th>${esc(c.label).replace(' (AI/OR)', '')}</th>`).join('') + '</tr>';
+  A.forEach(a => {
+    mh += `<tr><td class="l">${esc(a.short)}</td>` + a.scores.map((s, j) => {
+      const good = kinds[j] > 0 ? s : 6 - s;
+      const bg = `color-mix(in srgb, var(--acc) ${Math.round((good - 1) / 4 * (th === 'dark' ? 50 : 70))}%, transparent)`;
+      return `<td title="${esc(a.why[j])}" style="background:${bg}">${s}</td>`;
+    }).join('') + '</tr>';
+  });
+  $('mx').innerHTML = mh;
+
+  update();
+})();
+</script>
+</body>
+</html>

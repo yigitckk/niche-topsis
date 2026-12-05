@@ -1,0 +1,121 @@
+profile,method,alternative,score,rank
+equal,TOPSIS,sign3d,0.33882646726550425,9
+equal,TOPSIS,etsyimg,0.30093548302721457,10
+equal,TOPSIS,drawx,0.7438875799944054,1
+equal,TOPSIS,invoice,0.6947865750773689,2
+equal,TOPSIS,quote,0.6267234469156476,3
+equal,TOPSIS,audit,0.5795084797095366,4
+equal,TOPSIS,evals,0.5714832608238641,5
+equal,TOPSIS,agency,0.426882386176091,7
+equal,TOPSIS,smb,0.34764869048923763,8
+equal,TOPSIS,feed,0.5162668301382158,6
+equal,Weighted sum,sign3d,0.3928571428571428,8
+equal,Weighted sum,etsyimg,0.3214285714285714,10
+equal,Weighted sum,drawx,0.75,1
+equal,Weighted sum,invoice,0.6785714285714285,2
+equal,Weighted sum,quote,0.6428571428571428,3
+equal,Weighted sum,audit,0.6071428571428571,4
+equal,Weighted sum,evals,0.5714285714285714,5
+equal,Weighted sum,agency,0.46428571428571425,7
+equal,Weighted sum,smb,0.35714285714285715,9
+equal,Weighted sum,feed,0.5357142857142856,6
+equal,VIKOR (v=0.5),sign3d,-0.8888888888888891,8
+equal,VIKOR (v=0.5),etsyimg,-1.0,10
+equal,VIKOR (v=0.5),drawx,-0.0,1
+equal,VIKOR (v=0.5),invoice,-0.6333333333333333,3
+equal,VIKOR (v=0.5),quote,-0.6222222222222222,2
+equal,VIKOR (v=0.5),audit,-0.6444444444444444,4
+equal,VIKOR (v=0.5),evals,-0.7666666666666667,5
+equal,VIKOR (v=0.5),agency,-0.8666666666666667,7
+equal,VIKOR (v=0.5),smb,-0.9777777777777779,9
+equal,VIKOR (v=0.5),feed,-0.8111111111111111,6
+equal,PROMETHEE II,sign3d,-0.23015873015873017,8
+equal,PROMETHEE II,etsyimg,-0.365079365079365,10
+equal,PROMETHEE II,drawx,0.43650793650793646,1
+equal,PROMETHEE II,invoice,0.2777777777777778,2
+equal,PROMETHEE II,quote,0.1746031746031746,3
+equal,PROMETHEE II,audit,0.15079365079365087,4
+equal,PROMETHEE II,evals,0.0317460317460318,5
+equal,PROMETHEE II,agency,-0.13492063492063489,7
+equal,PROMETHEE II,smb,-0.3174603174603174,9
+equal,PROMETHEE II,feed,-0.023809523809523836,6
+career-heavy (owner-like),TOPSIS,sign3d,0.22891429311535344,9
+career-heavy (owner-like),TOPSIS,etsyimg,0.19210401797330193,10
+career-heavy (owner-like),TOPSIS,drawx,0.7415541790620896,2
+career-heavy (owner-like),TOPSIS,invoice,0.7006723451165185,4
+career-heavy (owner-like),TOPSIS,quote,0.7726530056853811,1
+career-heavy (owner-like),TOPSIS,audit,0.7341453949316288,3
+career-heavy (owner-like),TOPSIS,evals,0.6848518793529086,5
+career-heavy (owner-like),TOPSIS,agency,0.3240322497454349,7
+career-heavy (owner-like),TOPSIS,smb,0.2835852305828443,8
+career-heavy (owner-like),TOPSIS,feed,0.46300646844326093,6
+career-heavy (owner-like),Weighted sum,sign3d,0.32499999999999996,9
+career-heavy (owner-like),Weighted sum,etsyimg,0.2625,10
+career-heavy (owner-like),Weighted sum,drawx,0.75,1
+career-heavy (owner-like),Weighted sum,invoice,0.675,4
+career-heavy (owner-like),Weighted sum,quote,0.7375,2
+career-heavy (owner-like),Weighted sum,audit,0.7125,3
+career-heavy (owner-like),Weighted sum,evals,0.6375,5
+career-heavy (owner-like),Weighted sum,agency,0.4,7
+career-heavy (owner-like),Weighted sum,smb,0.325,8
+career-heavy (owner-like),Weighted sum,feed,0.5,6
+career-heavy (owner-like),VIKOR (v=0.5),sign3d,-0.9071428571428573,9
+career-heavy (owner-like),VIKOR (v=0.5),etsyimg,-1.0,10
+career-heavy (owner-like),VIKOR (v=0.5),drawx,-0.0,1
+career-heavy (owner-like),VIKOR (v=0.5),invoice,-0.2952380952380953,4
+career-heavy (owner-like),VIKOR (v=0.5),quote,-0.07698412698412706,2
+career-heavy (owner-like),VIKOR (v=0.5),audit,-0.09126984126984139,3
+career-heavy (owner-like),VIKOR (v=0.5),evals,-0.35238095238095235,5
+career-heavy (owner-like),VIKOR (v=0.5),agency,-0.7261904761904763,7
+career-heavy (owner-like),VIKOR (v=0.5),smb,-0.7976190476190477,8
+career-heavy (owner-like),VIKOR (v=0.5),feed,-0.4809523809523811,6
+career-heavy (owner-like),PROMETHEE II,sign3d,-0.3111111111111111,8
+career-heavy (owner-like),PROMETHEE II,etsyimg,-0.4333333333333333,10
+career-heavy (owner-like),PROMETHEE II,drawx,0.4277777777777777,1
+career-heavy (owner-like),PROMETHEE II,invoice,0.26111111111111107,4
+career-heavy (owner-like),PROMETHEE II,quote,0.32500000000000007,2
+career-heavy (owner-like),PROMETHEE II,audit,0.30833333333333335,3
+career-heavy (owner-like),PROMETHEE II,evals,0.12777777777777782,5
+career-heavy (owner-like),PROMETHEE II,agency,-0.24444444444444444,7
+career-heavy (owner-like),PROMETHEE II,smb,-0.37222222222222223,9
+career-heavy (owner-like),PROMETHEE II,feed,-0.0888888888888888,6
+cash-heavy,TOPSIS,sign3d,0.5104788970568499,7
+cash-heavy,TOPSIS,etsyimg,0.4750672579075749,9
+cash-heavy,TOPSIS,drawx,0.7445257753317804,2
+cash-heavy,TOPSIS,invoice,0.7478421155113433,1
+cash-heavy,TOPSIS,quote,0.524848450112014,6
+cash-heavy,TOPSIS,audit,0.31939931441238034,10
+cash-heavy,TOPSIS,evals,0.5525003762991624,5
+cash-heavy,TOPSIS,agency,0.6304328307319836,4
+cash-heavy,TOPSIS,smb,0.5008873106924988,8
+cash-heavy,TOPSIS,feed,0.6895630690092166,3
+cash-heavy,Weighted sum,sign3d,0.5,7
+cash-heavy,Weighted sum,etsyimg,0.425,9
+cash-heavy,Weighted sum,drawx,0.7625000000000001,1
+cash-heavy,Weighted sum,invoice,0.7375,2
+cash-heavy,Weighted sum,quote,0.5875,5
+cash-heavy,Weighted sum,audit,0.4125000000000001,10
+cash-heavy,Weighted sum,evals,0.5625,6
+cash-heavy,Weighted sum,agency,0.6375,4
+cash-heavy,Weighted sum,smb,0.4875,8
+cash-heavy,Weighted sum,feed,0.6499999999999999,3
+cash-heavy,VIKOR (v=0.5),sign3d,-0.528052805280528,7
+cash-heavy,VIKOR (v=0.5),etsyimg,-0.7777777777777779,9
+cash-heavy,VIKOR (v=0.5),drawx,-0.0,1
+cash-heavy,VIKOR (v=0.5),invoice,-0.13476347634763475,2
+cash-heavy,VIKOR (v=0.5),quote,-0.3993399339933993,5
+cash-heavy,VIKOR (v=0.5),audit,-0.9504950495049505,10
+cash-heavy,VIKOR (v=0.5),evals,-0.4983498349834982,6
+cash-heavy,VIKOR (v=0.5),agency,-0.3844884488448844,4
+cash-heavy,VIKOR (v=0.5),smb,-0.6837183718371838,8
+cash-heavy,VIKOR (v=0.5),feed,-0.36230289695636225,3
+cash-heavy,PROMETHEE II,sign3d,-0.14722222222222217,7
+cash-heavy,PROMETHEE II,etsyimg,-0.28055555555555556,10
+cash-heavy,PROMETHEE II,drawx,0.3694444444444444,1
+cash-heavy,PROMETHEE II,invoice,0.30277777777777776,2
+cash-heavy,PROMETHEE II,quote,0.005555555555555536,5
+cash-heavy,PROMETHEE II,audit,-0.23888888888888887,9
+cash-heavy,PROMETHEE II,evals,-0.05833333333333329,6
+cash-heavy,PROMETHEE II,agency,0.10555555555555546,3
+cash-heavy,PROMETHEE II,smb,-0.15555555555555553,8
+cash-heavy,PROMETHEE II,feed,0.09722222222222221,4

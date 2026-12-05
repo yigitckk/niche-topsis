@@ -1,0 +1,122 @@
+Rank table (1 = best):
+profile     career-heavy                                    cash-heavy                                         equal                                 
+method      PROMETHEE II TOPSIS VIKOR (v=0.5 Weighted sum PROMETHEE II TOPSIS VIKOR (v=0.5 Weighted sum PROMETHEE II TOPSIS VIKOR (v=0.5 Weighted sum
+alternative                                                                                                                                          
+sign3d               8.0    9.0          9.0          9.0          7.0    7.0          7.0          7.0          8.0    9.0          8.0          8.0
+etsyimg             10.0   10.0         10.0         10.0         10.0    9.0          9.0          9.0         10.0   10.0         10.0         10.0
+drawx                1.0    2.0          1.0          1.0          1.0    2.0          1.0          1.0          1.0    1.0          1.0          1.0
+invoice              4.0    4.0          4.0          4.0          2.0    1.0          2.0          2.0          2.0    2.0          3.0          2.0
+quote                2.0    1.0          2.0          2.0          5.0    6.0          5.0          5.0          3.0    3.0          2.0          3.0
+audit                3.0    3.0          3.0          3.0          9.0   10.0         10.0         10.0          4.0    4.0          4.0          4.0
+evals                5.0    5.0          5.0          5.0          6.0    5.0          6.0          6.0          5.0    5.0          5.0          5.0
+agency               7.0    7.0          7.0          7.0          3.0    4.0          4.0          4.0          7.0    7.0          7.0          7.0
+smb                  9.0    8.0          8.0          8.0          8.0    8.0          8.0          8.0          9.0    8.0          9.0          9.0
+feed                 6.0    6.0          6.0          6.0          4.0    3.0          3.0          3.0          6.0    6.0          6.0          6.0
+
+[equal] TOPSIS: drawx 0.744, invoice 0.695, quote 0.627, audit 0.580, evals 0.572, feed 0.516, agency 0.427, smb 0.348, sign3d 0.339, etsyimg 0.301
+   #1 by method: {'TOPSIS': 'drawx', 'Weighted sum': 'drawx', 'VIKOR (v=0.5)': 'drawx', 'PROMETHEE II': 'drawx'} | VIKOR: {'acceptable_advantage': True, 'acceptable_stability': True, 'compromise_set': ['drawx']}
+
+[career-heavy (owner-like)] TOPSIS: quote 0.773, drawx 0.742, audit 0.734, invoice 0.701, evals 0.685, feed 0.463, agency 0.324, smb 0.284, sign3d 0.229, etsyimg 0.192
+   #1 by method: {'TOPSIS': 'quote', 'Weighted sum': 'drawx', 'VIKOR (v=0.5)': 'drawx', 'PROMETHEE II': 'drawx'} | VIKOR: {'acceptable_advantage': False, 'acceptable_stability': True, 'compromise_set': ['drawx', 'quote', 'audit']}
+
+[cash-heavy] TOPSIS: invoice 0.748, drawx 0.745, feed 0.690, agency 0.630, evals 0.552, quote 0.525, sign3d 0.510, smb 0.501, etsyimg 0.475, audit 0.319
+   #1 by method: {'TOPSIS': 'invoice', 'Weighted sum': 'drawx', 'VIKOR (v=0.5)': 'drawx', 'PROMETHEE II': 'drawx'} | VIKOR: {'acceptable_advantage': True, 'acceptable_stability': True, 'compromise_set': ['drawx']}
+
+Kendall tau vs TOPSIS: {'equal': {'Weighted sum': 0.956, 'VIKOR (v=0.5)': 0.911, 'PROMETHEE II': 0.956}, 'career-heavy (owner-like)': {'Weighted sum': 0.956, 'VIKOR (v=0.5)': 0.956, 'PROMETHEE II': 0.911}, 'cash-heavy': {'Weighted sum': 0.911, 'VIKOR (v=0.5)': 0.911, 'PROMETHEE II': 0.822}}
+12-04 unweighted sum: {'quote': 22, 'drawx': 21, 'invoice': 20, 'evals': 18, 'feed': 18, 'agency': 17}
+Vintage check (quote as scored 12-04): {'equal': {'quote_rank_dec5': 3, 'quote_rank_dec4': 1, 'top1_dec4': 'quote'}, 'career-heavy (owner-like)': {'quote_rank_dec5': 1, 'quote_rank_dec4': 1, 'top1_dec4': 'quote'}, 'cash-heavy': {'quote_rank_dec5': 6, 'quote_rank_dec4': 4, 'top1_dec4': 'invoice'}}
+Veto flags: {'sign3d': ['career', 'learning'], 'etsyimg': ['career', 'learning'], 'quote': ['compet'], 'audit': ['speed'], 'agency': ['learning'], 'smb': ['margin', 'compet', 'learning'], 'feed': ['learning']}
+
+Rank acceptability (%):
+             p_first_uniform  p_top3_uniform  mean_rank_uniform  p_first_owner  p_top3_owner  p_first_cash  p_top3_cash  p_first_uniform_scorenoise  p_top3_uniform_scorenoise  p_first_owner_scorenoise  p_top3_owner_scorenoise
+alternative                                                                                                                                                                                                                      
+sign3d                   0.0             2.1                7.7            0.0           0.0           0.0          0.1                         0.5                        4.3                       0.0                      0.0
+etsyimg                  0.0             0.0                9.1            0.0           0.0           0.0          0.0                         0.3                        1.9                       0.0                      0.0
+drawx                   47.2            94.0                1.8           27.7          87.8          39.8         99.8                        39.6                       78.3                      27.7                     67.8
+invoice                 17.3            72.9                2.7            2.0          36.2          44.3         99.7                        20.6                       62.4                      12.7                     46.4
+quote                   17.3            47.7                4.0           50.3          85.4           0.0          3.7                        16.1                       49.2                      33.7                     79.5
+audit                    9.0            36.9                4.9           16.5          62.9           0.0          0.0                        12.6                       42.6                      21.0                     69.3
+evals                    2.5            13.8                5.0            3.5          27.3           0.0          0.3                         4.5                       25.3                       4.6                     34.4
+agency                   1.8            11.6                6.1            0.0           0.0           5.4         33.5                         1.4                       11.0                       0.0                      0.1
+smb                      0.0             1.2                8.3            0.0           0.0           0.0          0.2                         0.4                        3.9                       0.0                      0.1
+feed                     5.0            19.9                5.3            0.0           0.4          10.5         62.6                         4.1                       21.1                       0.2                      2.4
+Audit margin sweep: {'equal': {1: {'audit_rank': 6, 'top1': 'drawx'}, 2: {'audit_rank': 5, 'top1': 'drawx'}, 3: {'audit_rank': 4, 'top1': 'drawx'}, 4: {'audit_rank': 4, 'top1': 'drawx'}, 5: {'audit_rank': 4, 'top1': 'drawx'}}, 'career-heavy (owner-like)': {1: {'audit_rank': 5, 'top1': 'quote'}, 2: {'audit_rank': 3, 'top1': 'quote'}, 3: {'audit_rank': 3, 'top1': 'quote'}, 4: {'audit_rank': 2, 'top1': 'quote'}, 5: {'audit_rank': 2, 'top1': 'quote'}}, 'cash-heavy': {1: {'audit_rank': 10, 'top1': 'invoice'}, 2: {'audit_rank': 10, 'top1': 'invoice'}, 3: {'audit_rank': 10, 'top1': 'invoice'}, 4: {'audit_rank': 10, 'top1': 'invoice'}, 5: {'audit_rank': 10, 'top1': 'invoice'}}}
+TOPSIS vs weighted sum, #1 disagreement: {'uniform': {'top1_disagree': 0.2047}, 'owner': {'top1_disagree': 0.2343}, 'cash': {'top1_disagree': 0.3537}}
+
+Stability of #1 = quote under career-heavy (owner-like):
+   speed     w=0.100  stays #1 for w in [0.043, 0.165]  below→audit  above→drawx
+   margin    w=0.100  stays #1 for w in [0.000, 0.152]  below→None  above→drawx
+   evidence  w=0.100  stays #1 for w in [0.000, 0.273]  below→None  above→invoice
+   compet    w=0.100  stays #1 for w in [0.000, 0.127]  below→None  above→drawx
+   fit       w=0.150  stays #1 for w in [0.000, 0.672]  below→None  above→drawx
+   career    w=0.300  stays #1 for w in [0.243, 0.999]  below→drawx  above→None
+   learning  w=0.150  stays #1 for w in [0.068, 0.999]  below→drawx  above→None
+
+Stability of #1 = invoice under cash-heavy:
+   speed     w=0.300  stays #1 for w in [0.000, 0.451]  below→None  above→agency
+   margin    w=0.200  stays #1 for w in [0.076, 0.288]  below→agency  above→feed
+   evidence  w=0.200  stays #1 for w in [0.191, 0.999]  below→drawx  above→None
+   compet    w=0.100  stays #1 for w in [0.000, 0.116]  below→None  above→drawx
+   fit       w=0.100  stays #1 for w in [0.000, 0.107]  below→None  above→drawx
+   career    w=0.050  stays #1 for w in [0.000, 0.353]  below→None  above→evals
+   learning  w=0.050  stays #1 for w in [0.000, 0.291]  below→None  above→quote
+
+Stability of #1 = drawx under equal:
+   speed     w=0.143  stays #1 for w in [0.000, 0.467]  below→None  above→agency
+   margin    w=0.143  stays #1 for w in [0.000, 0.381]  below→None  above→feed
+   evidence  w=0.143  stays #1 for w in [0.000, 0.236]  below→None  above→invoice
+   compet    w=0.143  stays #1 for w in [0.000, 0.999]  below→None  above→None
+   fit       w=0.143  stays #1 for w in [0.000, 0.999]  below→None  above→None
+   career    w=0.143  stays #1 for w in [0.000, 0.315]  below→None  above→quote
+   learning  w=0.143  stays #1 for w in [0.000, 0.252]  below→None  above→quote
+
+Rank reversal: {
+ "equal": [],
+ "equal (checks run)": 13,
+ "career-heavy (owner-like)": [
+  {
+   "change": "remove quote",
+   "flips": [
+    [
+     "drawx",
+     "audit"
+    ]
+   ]
+  },
+  {
+   "change": "remove evals",
+   "flips": [
+    [
+     "drawx",
+     "audit"
+    ]
+   ]
+  }
+ ],
+ "career-heavy (owner-like) (checks run)": 13,
+ "cash-heavy": [
+  {
+   "change": "remove audit",
+   "flips": [
+    [
+     "sign3d",
+     "smb"
+    ]
+   ]
+  },
+  {
+   "change": "remove smb",
+   "flips": [
+    [
+     "sign3d",
+     "quote"
+    ],
+    [
+     "sign3d",
+     "evals"
+    ]
+   ]
+  }
+ ],
+ "cash-heavy (checks run)": 13
+}
